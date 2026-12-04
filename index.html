@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You Got a Mail 💌 — Happy Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ==================== VIEW 1: CLOSED ENVELOPE ==================== -->
+  <section id="view-cover" class="view wood-bg active">
+    <div class="deco gingham-corner"></div>
+    <div class="deco vintage-note-corner">Happy Birthday,<br/>my favourite person.<br/>May all your wishes<br/>come true ✨</div>
+
+    <!-- Decorative Stars -->
+    <svg class="deco star-1" viewBox="0 0 100 100"><polygon points="50,5 61,38 95,38 67,58 78,92 50,71 22,92 33,58 5,38 39,38" fill="#efe2cc"/></svg>
+    <svg class="deco star-2" viewBox="0 0 100 100"><polygon points="50,5 61,38 95,38 67,58 78,92 50,71 22,92 33,58 5,38 39,38" fill="#f3c969"/></svg>
+    <svg class="deco star-3" viewBox="0 0 100 100"><polygon points="50,5 58,42 95,50 58,58 50,95 42,58 5,50 42,42" fill="#f6ead4"/></svg>
+
+    <div class="stage">
+      <h1 class="script-title" style="font-size: clamp(2.6rem, 7vw, 4.1rem); text-shadow: 0 4px 16px rgba(0,0,0,0.45);">
+        You got a mail
+      </h1>
+
+      <div class="envelope-closed" onclick="openEnvelope()" role="button" aria-label="Open birthday envelope">
+        <div class="envelope-folds"></div>
+        <div class="envelope-flap"></div>
+
+        <!-- Tiny dried flowers behind wax seal -->
+        <svg class="dried-flower" width="76" height="84" viewBox="0 0 80 90">
+          <path d="M40 78 Q38 45 25 22 M40 78 Q42 48 56 26 M40 78 Q40 42 40 16" stroke="#b3936d" stroke-width="1.8" fill="none"/>
+          <circle cx="25" cy="22" r="4" fill="#fffaf0"/><circle cx="32" cy="30" r="3" fill="#fffaf0"/>
+          <circle cx="56" cy="26" r="4" fill="#fffaf0"/><circle cx="48" cy="34" r="3" fill="#fffaf0"/>
+          <circle cx="40" cy="16" r="4.5" fill="#fffaf0"/><circle cx="38" cy="26" r="3" fill="#fffaf0"/>
+        </svg>
+
+        <div class="wax-seal-btn">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="#ffd9d9">
+            <path d="M12 21s-7-4.4-9.5-8.4C.6 9.5 2.4 5.5 6 5.5c2 0 3.5 1.1 4.5 2.5C11.5 6.6 13 5.5 15 5.5c3.6 0 5.4 4 3.5 7.1C19 16.6 12 21 12 21z"/>
+          </svg>
+        </div>
+      </div>
+
+      <p class="hand-note" style="opacity: 0.92;">tap the envelope to open</p>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 2: OPEN ENVELOPE HUB ==================== -->
+  <section id="view-hub" class="view wood-bg">
+    <div class="deco gingham-corner"></div>
+    <div class="deco vintage-note-corner">A little virtual<br/>birthday gift<br/>made just for you 💌</div>
+    <svg class="deco star-1" viewBox="0 0 100 100"><polygon points="50,5 61,38 95,38 67,58 78,92 50,71 22,92 33,58 5,38 39,38" fill="#efe2cc"/></svg>
+    <svg class="deco star-2" viewBox="0 0 100 100"><polygon points="50,5 61,38 95,38 67,58 78,92 50,71 22,92 33,58 5,38 39,38" fill="#f3c969"/></svg>
+
+    <div class="open-hub-wrap">
+      <div class="open-envelope-box">
+        <div class="open-flap-top"></div>
+        <div class="open-pocket-back"></div>
+
+        <!-- Center Letter -->
+        <div class="peek-letter" onclick="showView('view-letter')">
+          <h3 id="hub-greeting">Happy Birthday, Love</h3>
+          <p>I wrote a little letter for your special day, plus 10 things I love about you and a birthday wish waiting inside...</p>
+        </div>
+
+        <!-- Left Card: Soundtrack -->
+        <div class="peek-music" onclick="showView('view-soundtrack')" title="Open Soundtrack">
+          <svg width="58" height="72" viewBox="0 0 64 80">
+            <path d="M32 72 L32 34" stroke="#4a7c59" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M32 58 Q18 52 16 40 Q28 44 32 54" fill="#5e9b6e"/>
+            <path d="M32 36 C18 36 16 14 26 10 C29 14 31 18 32 22 C33 18 35 14 38 10 C48 14 46 36 32 36 Z" fill="#e86a92"/>
+            <path d="M32 36 C24 34 25 14 32 8 C39 14 40 34 32 36 Z" fill="#f48fb1"/>
+          </svg>
+          <span style="font-family:'Caveat',cursive; color:#5a2828; font-size:0.95rem;">Our Songs ♪</span>
+        </div>
+
+        <!-- Right Card: Memories Polaroid -->
+        <div class="peek-polaroid" onclick="showView('view-memories')" title="Open Memories">
+          <img id="hub-polaroid-img" alt="Memory preview" />
+        </div>
+
+        <div class="open-pocket-front"></div>
+        <div class="open-wax">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffd9d9">
+            <path d="M12 21s-7-4.4-9.5-8.4C.6 9.5 2.4 5.5 6 5.5c2 0 3.5 1.1 4.5 2.5C11.5 6.6 13 5.5 15 5.5c3.6 0 5.4 4 3.5 7.1C19 16.6 12 21 12 21z"/>
+          </svg>
+        </div>
+
+        <div class="pointer-label label-left" onclick="showView('view-soundtrack')">Click This ↷</div>
+        <div class="pointer-label label-right" onclick="showView('view-memories')">↶ Tap on the polaroid to view</div>
+      </div>
+
+      <div class="label-bottom" onclick="showView('view-letter')">↑ Click on the letter to read it</div>
+
+      <div class="hub-quick-actions">
+        <button class="pill-btn" onclick="showView('view-letter')">💌 Read Birthday Letter</button>
+        <button class="pill-btn" onclick="showView('view-soundtrack')">🎵 Our Soundtrack</button>
+        <button class="pill-btn" onclick="showView('view-memories')">📸 Moments Gallery</button>
+        <button class="pill-btn" onclick="showView('view-cover')">← Close Mail</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: LETTER + 10 THINGS + CAKE ==================== -->
+  <section id="view-letter" class="view crimson-bg">
+    <div class="letter-container">
+      <!-- Letter Block -->
+      <div class="letter-section">
+        <h1 class="script-title" id="letter-heading">Happy Birthday, My Favourite Person</h1>
+        <div class="letter-body" id="letter-content"></div>
+        <div class="letter-sign" id="letter-signature">Always yours, ♡</div>
+      </div>
+
+      <!-- 10 Things Block -->
+      <div class="letter-section">
+        <h1 class="script-title">10 Things I love about you</h1>
+        <div class="ten-things-grid">
+          <ul class="ten-list" id="ten-things-list"></ul>
+          <div class="collage-stack">
+            <div class="mini-pol p1"><img id="collage-img-1" alt="Memory 1"/></div>
+            <div class="mini-pol p2"><img id="collage-img-2" alt="Memory 2"/></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Birthday Candle -->
+      <div class="wish-cake-box">
+        <h2 class="script-title" style="font-size: 2.5rem; margin-bottom: 6px;">Make a Birthday Wish ✨</h2>
+        <p id="candle-hint" style="opacity: 0.9; font-size: 0.96rem;">Close your eyes, make a wish, and tap the candle to blow it out!</p>
+        <div class="cake-stage" onclick="toggleCandle()" role="button" aria-label="Blow out birthday candle">
+          <div id="candle-flame" class="flame"></div>
+          <div class="candle-body"></div>
+          <div class="cake-tier"><div class="cake-icing"></div></div>
+        </div>
+      </div>
+
+      <div style="text-align: center;">
+        <button class="back-btn" onclick="showView('view-hub')">← BACK TO ENVELOPE</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 4: OUR LITTLE SOUNDTRACK ==================== -->
+  <section id="view-soundtrack" class="view cream-bg">
+    <div class="soundtrack-wrap">
+      <h1 class="script-title soundtrack-title">Our little soundtrack</h1>
+
+      <div class="soundtrack-grid">
+        <!-- Spinning Cassette -->
+        <div>
+          <div id="cassette-player" class="cassette">
+            <div class="cassette-label">
+              <h4 id="mix-title">Birthday Special Mix 🎂</h4>
+              <div class="cassette-window">
+                <div class="reel"></div>
+                <div style="height: 6px; flex: 1; background: #4a3f3a; border-radius: 3px;"></div>
+                <div class="reel"></div>
+              </div>
+              <p class="cassette-status" id="now-playing-text">Tap any track to play music box melody</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Track Cards -->
+        <div class="track-list">
+          <div class="track-card t1" onclick="playMelody(0)">
+            <div class="track-art">🎂</div>
+            <div class="track-meta">
+              <h5>Happy Birthday (Music Box)</h5>
+              <span>Special Birthday Edition • Tap to play</span>
+            </div>
+            <button class="play-circle" id="play-btn-0">▶</button>
+          </div>
+
+          <div class="track-card t2" onclick="playMelody(1)">
+            <div class="track-art">🌙</div>
+            <div class="track-meta">
+              <h5>Perfect Evening Waltz</h5>
+              <span>Our Little Soundtrack • Tap to play</span>
+            </div>
+            <button class="play-circle" id="play-btn-1">▶</button>
+          </div>
+
+          <div class="track-card t3" onclick="playMelody(2)">
+            <div class="track-art">✨</div>
+            <div class="track-meta">
+              <h5>Memories With You</h5>
+              <span>Dreamy Lullaby • Tap to play</span>
+            </div>
+            <button class="play-circle" id="play-btn-2">▶</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 38px; text-align: center;">
+        <button class="back-btn" onclick="stopMelody(); showView('view-hub')">← BACK</button>
+      </div>
+    </div>
+    <div class="wavy-footer"></div>
+  </section>
+
+  <!-- ==================== VIEW 5: MOMENTS GALLERY ==================== -->
+  <section id="view-memories" class="view crimson-bg">
+    <div class="memories-wrap">
+      <h1 class="script-title">Moments I'd relive with you!</h1>
+      <p class="memories-sub">A collection of little moments that became some of my favourite memories</p>
+
+      <div class="memory-grid">
+        <div class="memory-col">
+          <div class="memory-frame"><img id="mem-img-0" alt="Moment 1"/></div>
+          <div class="memory-word">YOU</div>
+        </div>
+        <div class="memory-col">
+          <div class="memory-frame"><img id="mem-img-1" alt="Moment 2"/></div>
+          <div class="memory-word">ARE</div>
+        </div>
+        <div class="memory-col">
+          <div class="memory-frame"><img id="mem-img-2" alt="Moment 3"/></div>
+          <div class="memory-word">MY</div>
+        </div>
+        <div class="memory-col">
+          <div class="memory-frame"><img id="mem-img-3" alt="Moment 4"/></div>
+          <div class="memory-word">HOME</div>
+        </div>
+      </div>
+
+      <p class="memories-footer-quote">
+        “One day, these pictures will be old. I hope by then we'll have a thousand more birthdays together.”
+      </p>
+
+      <button class="back-btn" onclick="showView('view-hub')">← BACK TO ENVELOPE</button>
+    </div>
+  </section>
+
+  <!-- ==================== CUSTOMIZE DRAWER ==================== -->
+  <button class="customize-fab" onclick="toggleDrawer(true)">✎ Customize Gift</button>
+  <div id="drawer-backdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
+  <aside id="customize-drawer" class="drawer">
+    <h3>Customize Gift 💌</h3>
+    <p style="font-size:0.8rem; opacity:0.8; margin-bottom:10px;">নিজের নাম, লেখা ও ছবি বসিয়ে সেভ করুন।</p>
+
+    <label>Recipient Greeting (খামের ভেতরের নাম)</label>
+    <input type="text" id="in-greeting" />
+
+    <label>Letter Title (চিঠির শিরোনাম)</label>
+    <input type="text" id="in-heading" />
+
+    <label>Birthday Letter Message</label>
+    <textarea id="in-letter"></textarea>
+
+    <label>Your Signature (তোমার নাম)</label>
+    <input type="text" id="in-sign" />
+
+    <label>Upload Photo 1 ("YOU")</label>
+    <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 0)" />
+
+    <label>Upload Photo 2 ("ARE")</label>
+    <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 1)" />
+
+    <label>Upload Photo 3 ("MY")</label>
+    <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 2)" />
+
+    <label>Upload Photo 4 ("HOME")</label>
+    <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 3)" />
+
+    <div class="drawer-actions">
+      <button class="drawer-save" onclick="saveCustomization()">Save Changes</button>
+      <button class="drawer-close" onclick="toggleDrawer(false)">Close</button>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
